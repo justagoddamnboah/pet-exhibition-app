@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public record ReviewPayload(UUID petId, Integer likesCount, List<String> comments) {
     public ReviewPayload {
-        if (petId == null || comments == null) {
+        if (petId == null || likesCount == null || comments == null) {
             throw new IllegalArgumentException("Неполный ответ отзывов");
         }
         if (likesCount < 0) {
