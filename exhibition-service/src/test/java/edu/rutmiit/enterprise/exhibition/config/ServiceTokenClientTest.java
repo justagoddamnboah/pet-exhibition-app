@@ -35,7 +35,7 @@ class ServiceTokenClientTest {
             var registrations = new InMemoryClientRegistrationRepository(registration);
             var manager = new HttpClientConfig().serviceAuthorizedClientManager(registrations,
                     new InMemoryOAuth2AuthorizedClientService(registrations));
-            var request = OAuth2AuthorizeRequest.withClientRegistrationId("review").principal("library-service").build();
+            var request = OAuth2AuthorizeRequest.withClientRegistrationId("review").principal("exhibition-service").build();
             assertThat(manager.authorize(request).getAccessToken().getTokenValue()).isEqualTo("test-access-token");
             assertThat(manager.authorize(request).getAccessToken().getTokenValue()).isEqualTo("test-access-token");
             assertThat(count).hasValue(1);

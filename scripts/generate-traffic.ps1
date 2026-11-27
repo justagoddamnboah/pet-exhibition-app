@@ -1,7 +1,7 @@
 param(
     [ValidateRange(1,1000)][int]$Count = 30,
     [ValidateRange(0,5000)][int]$IntervalMs = 200,
-    [string]$ServiceUrl = 'http://localhost:8083',
+    [string]$ServiceUrl = $(if ($env:COURSE_REVIEW_PORT) { "http://localhost:$env:COURSE_REVIEW_PORT" } else { 'http://localhost:8083' }),
     [string]$Issuer = 'http://localhost:8085/realms/course'
 )
 $ErrorActionPreference = 'Stop'

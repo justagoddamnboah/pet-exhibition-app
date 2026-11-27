@@ -3,7 +3,7 @@
   "title": "Course Retry Budget",
   "schemaVersion": 41,
   "version": 1,
-  "tags": ["course", "lab09"],
+  "tags": ["course", "lab08"],
   "refresh": "5s",
   "time": {"from": "now-15m", "to": "now"},
   "panels": [

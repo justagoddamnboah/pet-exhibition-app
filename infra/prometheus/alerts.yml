@@ -27,7 +27,7 @@ groups:
           dashboard_url: "http://localhost:3000/d/course-golden-signals"
           runpet_url: "http://localhost:3000/d/course-golden-signals?viewPanel=9"
       - alert: CourseScrapeTargetDown
-        expr: up{job=~"gateway-service|library-service|review-service"} == 0
+        expr: up{job=~"gateway-service|exhibition-service|review-service"} == 0
         for: 30s
         labels:
           severity: warning

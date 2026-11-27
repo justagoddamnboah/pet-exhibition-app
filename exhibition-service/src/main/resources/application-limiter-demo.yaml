@@ -1,0 +1,4 @@
+app:
+  resilience:
+    limit-for-period: 2
+    limit-refresh-period: 30s

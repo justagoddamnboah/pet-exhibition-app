@@ -1,9 +1,10 @@
-param([string]$GatewayUrl = 'http://localhost:8088')
+param([string]$GatewayUrl = 'http://localhost:8088',
+    [string]$ReviewUrl = $(if ($env:COURSE_REVIEW_PORT) { "http://localhost:$env:COURSE_REVIEW_PORT" } else { 'http://localhost:8083' }))
 $ErrorActionPreference = 'Stop'
 $urls = @(
     "$GatewayUrl/livez", "$GatewayUrl/readyz",
     'http://localhost:8080/livez', 'http://localhost:8080/readyz',
-    'http://localhost:8083/livez', 'http://localhost:8083/readyz',
+    "$ReviewUrl/livez", "$ReviewUrl/readyz",
     'http://localhost:9088/actuator/prometheus',
     'http://localhost:9080/actuator/prometheus',
     'http://localhost:9083/actuator/prometheus',

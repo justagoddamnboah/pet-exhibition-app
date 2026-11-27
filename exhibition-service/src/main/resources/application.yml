@@ -43,6 +43,15 @@ spring:
     enabled: true
 
 app:
+  resilience:
+    window-size: 10
+    minimum-calls: 5
+    failure-threshold: 50
+    open-wait: 10s
+    half-open-calls: 2
+    max-concurrent-calls: 4
+    limit-for-period: 100
+    limit-refresh-period: 1s
   review:
     base-url: ${REVIEW_URL:http://localhost:8666}
     connect-timeout: 200ms

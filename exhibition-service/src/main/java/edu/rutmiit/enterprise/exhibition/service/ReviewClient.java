@@ -21,13 +21,13 @@ import edu.rutmiit.enterprise.exhibition.api.ReviewResponse;
 public class ReviewClient {
     private static final Logger log = LoggerFactory.getLogger(ReviewClient.class);
     private final RestClient reviewRestClient;
-    private final ReviewRetry retry;
+    private final ReviewProtection protection;
     private final OAuth2AuthorizedClientManager clients;
 
-    public ReviewClient(RestClient reviewRestClient, ReviewRetry retry,
+    public ReviewClient(RestClient reviewRestClient, ReviewProtection protection,
                         OAuth2AuthorizedClientManager clients) {
         this.reviewRestClient = reviewRestClient;
-        this.retry = retry;
+        this.protection = protection;
         this.clients = clients;
     }
 
@@ -39,16 +39,19 @@ public class ReviewClient {
             if (client == null) {
                 throw new ApiException(HttpStatus.BAD_GATEWAY, "Не удалось получить сервисную идентичность");
             }
-            return retry.execute(() -> {
+            return protection.execute(petId, () -> {
                 var response = reviewRestClient.get()
                 .uri("/internal/reviews/{petId}", petId)
                 .headers(headers -> headers.setBearerAuth(client.getAccessToken().getTokenValue()))
                 .retrieve()
-                .body(ReviewResponse.class);
+                .body(ReviewPayload.class);
                 if (response == null) {
                     throw new ApiException(HttpStatus.BAD_GATEWAY, "Пустой ответ сервиса отзывов");
                 }
-                return response;
+                if (!petId.equals(response.petId())) {
+                    throw new ApiException(HttpStatus.BAD_GATEWAY, "Ответ отзывов относится к другому питомцу");
+                }
+                return new ReviewResponse(response.petId(), response.likesCount(), response.comments());
             });
         } catch (TimeBudget.Exhausted exhausted) {
             throw new ApiException(HttpStatus.GATEWAY_TIMEOUT, exhausted.getMessage());
