@@ -57,6 +57,7 @@ public class ReviewProtectionTest {
         assertThat(guard.breaker().getState()).isEqualTo(CircuitBreaker.State.OPEN);
         var blocked = guard.execute(petId, () -> { attempts.incrementAndGet(); return success(); });
         assertThat(blocked.reason()).isEqualTo("CIRCUIT_OPEN");
+        assertThat(blocked.likesCount()).isNull();
         assertThat(blocked.comments()).isEmpty();
         assertThat(attempts).hasValue(10);
         assertThat(registry.get("exhibition.review.breaker.state").tag("state", "open").gauge().value()).isOne();
@@ -151,6 +152,7 @@ public class ReviewProtectionTest {
         assertThat(result.petId()).isEqualTo(petId);
         assertThat(result.degraded()).isTrue();
         assertThat(result.reason()).isEqualTo("DEPENDENCY_TIMEOUT");
+        assertThat(result.likesCount()).isNull();
         assertThat(result.comments()).isEmpty();
     }
 

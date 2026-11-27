@@ -43,5 +43,5 @@ public class ReviewController {
         return diagnostics.current();
     }
 
-    public record ReviewResponse(UUID petId, int likesCount, List<String> comments) {}
+    public record ReviewResponse(UUID petId, Integer likesCount, List<String> comments) {}
 }

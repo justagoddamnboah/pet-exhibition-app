@@ -56,6 +56,7 @@ public class ReviewPayloadTest {
             var client = new ReviewClient(RestClient.create(settings.baseUrl()), guard, clients);
             var body = client.review(UUID.fromString("22222222-2222-4222-8222-222222222222"));
             assertThat(body).isNotNull();
+            assertThat(body.likesCount()).isEqualTo(14);
             assertThat(body.comments()).containsExactly("Such a cutie!");
             assertThat(body.degraded()).isFalse();
         } finally { server.stop(0); }
