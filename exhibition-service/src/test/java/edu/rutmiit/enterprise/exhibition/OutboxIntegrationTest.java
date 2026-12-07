@@ -68,7 +68,7 @@ class OutboxIntegrationTest {
     @Test
     void businessRowAndEventCommitTogether() {
         var pet = pets.createPet(request());
-        assertThat(jdbc.queryForObject("select count(*) from outbox_events where payload::jsonb->'data'->>'ownerId'=?",
+        assertThat(jdbc.queryForObject("select count(*) from outbox_events where payload::jsonb->'data'->>'petId'=?",
                 Integer.class, pet.id().toString())).isOne();
     }
 
@@ -91,13 +91,13 @@ class OutboxIntegrationTest {
         });
         assertThat(jdbc.queryForObject("select count(*) from pets where owner_id=?", Integer.class, input.ownerId())).isZero();
         assertThat(jdbc.queryForObject("select count(*) from outbox_events where payload::jsonb->'data'->>'ownerId'=?",
-                Integer.class, input.ownerId())).isZero();
+                Integer.class, input.ownerId().toString())).isZero();
     }
 
     @Test
     void mandatoryReturnRemainsPendingThenSameEventIsDelivered() {
         var pet = pets.createPet(request());
-        UUID eventId = jdbc.queryForObject("select id from outbox_events where payload::jsonb->'data'->>'ownerId'=?",
+        UUID eventId = jdbc.queryForObject("select id from outbox_events where payload::jsonb->'data'->>'petId'=?",
                 UUID.class, pet.id().toString());
         String key = "unbound." + UUID.randomUUID();
         jdbc.update("update outbox_events set routing_key=? where id=?", key, eventId);

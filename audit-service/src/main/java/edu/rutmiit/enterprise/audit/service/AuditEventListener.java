@@ -79,7 +79,7 @@ public class AuditEventListener {
         UUID petId = UUID.fromString(requiredText(event, "petId"));
         UUID.fromString(requiredText(event, "ownerId"));
         requiredText(event, "petName");
-        requiredText(event, "ageMonths");
+        requiredAge(event);
         requiredText(event, "sex");
         requiredText(event, "species");
         requiredText(event, "breed");
@@ -94,5 +94,12 @@ public class AuditEventListener {
             throw new IllegalArgumentException("Отсутствует обязательное строковое поле " + key);
         }
         return text;
+    }
+
+    private static void requiredAge(EventEnvelope event) {
+        Object value = event.data().get("ageMonths");
+        if (!(value instanceof Integer age) || age < 0 || age > 600) {
+            throw new IllegalArgumentException("Некорректное поле ageMonths");
+        }
     }
 }

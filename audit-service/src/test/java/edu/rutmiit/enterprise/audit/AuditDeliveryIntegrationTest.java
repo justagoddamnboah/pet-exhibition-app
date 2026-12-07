@@ -49,7 +49,7 @@ class AuditDeliveryIntegrationTest {
                 Map.of("petId", pet.toString(),
                         "ownerId", UUID.randomUUID().toString(),
                         "petName", "Pet",
-                        "ageMonths", "10",
+                        "ageMonths", 10,
                         "sex", "FEMALE",
                         "species", "FOX",
                         "breed", "This breed"

@@ -1,7 +1,7 @@
 param(
     [string]$GatewayUrl='http://localhost:8088',
     [ValidatePattern('^enterprise-pets-lab11(?:-[a-z0-9][a-z0-9-]*)?$')]
-    [string]$ExpectedProjectName='enterprise-pets-lab11'
+    [string]$ExpectedProjectName='enterprise-pets'
 )
 $ErrorActionPreference='Stop'
 . "$PSScriptRoot/messaging-functions.ps1"

@@ -8,7 +8,7 @@ $csrf = Invoke-RestMethod -WebSession $Session "$GatewayUrl/bff/csrf"
 try {
     $headers = @{$csrf.headerName=$csrf.token}
     $owner = Invoke-RestMethod -WebSession $Session -Method Post -Uri "$GatewayUrl/api/owners" `
-        -ContentType 'application/json' -Headers $headers -Body '{"name":"Outbox Demo Owner"}'
+        -ContentType 'application/json' -Headers $headers -Body '{"name":"Outbox Demo Owner","age":25}'
     $body = @{petName='Outbox Demo Pet';ageMonths=10;sex="FEMALE";species="FOX";breed="This breed";
         ownerId=$owner.id} | ConvertTo-Json
     Invoke-RestMethod -WebSession $Session -Method Post -Uri "$GatewayUrl/api/pets" `

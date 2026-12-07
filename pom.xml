@@ -29,6 +29,8 @@
         <module>exhibition-service</module>
         <module>review-service</module>
         <module>gateway-service</module>
+        <module>audit-service</module>
+        <module>events-contract</module>
     </modules>
 
     <dependencyManagement>

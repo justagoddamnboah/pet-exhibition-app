@@ -85,8 +85,9 @@ components:
               type: string
               minLength: 1  
             ageMonths:
-              type: int
-              min: 0
+              type: Integer
+              minimum: 0
+              maximum: 600
             sex:
               type: string
               minLength: 1
