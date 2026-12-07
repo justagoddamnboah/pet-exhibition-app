@@ -22,7 +22,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "management.server.port=0")
+        properties = {"management.server.port=0", "app.outbox.enabled=false"})
 @ActiveProfiles("session-auth")
 @Testcontainers(disabledWithoutDocker = true)
 class SessionHttpTest {

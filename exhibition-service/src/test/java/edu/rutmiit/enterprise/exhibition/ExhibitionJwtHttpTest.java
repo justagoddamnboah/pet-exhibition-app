@@ -33,7 +33,7 @@ import com.nimbusds.jwt.SignedJWT;
 import com.sun.net.httpserver.HttpServer;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "management.server.port=0")
+        properties = {"management.server.port=0", "app.outbox.enabled=false"})
 @Testcontainers(disabledWithoutDocker = true)
 public class ExhibitionJwtHttpTest {
     @Container

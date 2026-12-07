@@ -25,7 +25,7 @@ import edu.rutmiit.enterprise.exhibition.api.ApiException;
 import edu.rutmiit.enterprise.exhibition.api.CreateOwnerRequest;
 import edu.rutmiit.enterprise.exhibition.service.IdempotentOwnerService;
 
-@SpringBootTest(properties = "management.server.port=0")
+@SpringBootTest(properties = {"management.server.port=0", "app.outbox.enabled=false"})
 @ActiveProfiles("session-auth")
 @Testcontainers(disabledWithoutDocker = true)
 public class OwnerIdempotencyIntegrationTest {

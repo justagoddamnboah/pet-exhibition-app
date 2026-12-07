@@ -10,6 +10,17 @@ server:
         secure: ${SESSION_COOKIE_SECURE:false}
 
 spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:course}
+    password: ${RABBITMQ_PASSWORD:course-dev-only}
+    connection-timeout: 1s
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+      observation-enabled: true
   application:
     name: exhibition-service
   security:
@@ -43,6 +54,9 @@ spring:
     enabled: true
 
 app:
+  outbox:
+    enabled: true
+    fixed-delay: 1000
   resilience:
     window-size: 10
     minimum-calls: 5

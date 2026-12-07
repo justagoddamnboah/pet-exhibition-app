@@ -1,5 +1,6 @@
 local.file_match "course_logs" {
   path_targets = [
+    {"__path__" = "/var/log/course/audit-service.log", "job" = "course-apps", "service" = "audit-service"},
     {"__path__" = "/var/log/course/gateway-service.log", "job" = "course-apps", "service" = "gateway-service"},
     {"__path__" = "/var/log/course/exhibition-service.log", "job" = "course-apps", "service" = "exhibition-service"},
     {"__path__" = "/var/log/course/review-service.log", "job" = "course-apps", "service" = "review-service"},

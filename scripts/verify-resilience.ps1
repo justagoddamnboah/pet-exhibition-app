@@ -1,8 +1,8 @@
 param([string]$GatewayUrl = 'http://localhost:8088')
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/protection-functions.ps1"
-$proxy = Invoke-RestMethod http://localhost:8474/proxies/review -UserAgent 'sop-lab10'
-if (@($proxy.toxics | Where-Object name -ne 'course-lab10-latency').Count) {
+$proxy = Invoke-RestMethod http://localhost:8474/proxies/review -UserAgent 'sop-lab11'
+if (@($proxy.toxics | Where-Object name -ne 'course-lab11-latency').Count) {
     throw 'В proxy есть чужие вмешательства. Проверка не изменяет их.'
 }
 $session = & "$PSScriptRoot/open-course-session.ps1" -GatewayUrl $GatewayUrl -Session $session

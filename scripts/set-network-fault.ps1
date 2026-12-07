@@ -7,19 +7,19 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $uri = "$ProxyApi/proxies/review"
-$proxy = Invoke-RestMethod $uri -UserAgent 'sop-lab10'
+$proxy = Invoke-RestMethod $uri -UserAgent 'sop-lab11'
 if ($proxy.upstream -ne "host.docker.internal:$ReviewPort" -or $proxy.listen -notin @('0.0.0.0:8666','[::]:8666')) {
     throw 'Параметры proxy отличаются от учебного стенда; изменение отменено.'
 }
-$toxicName = 'course-lab10-latency'
+$toxicName = 'course-lab11-latency'
 if (@($proxy.toxics | Where-Object name -eq $toxicName).Count) {
-    $null = Invoke-RestMethod -Method Delete "$uri/toxics/$toxicName" -UserAgent 'sop-lab10'
+    $null = Invoke-RestMethod -Method Delete "$uri/toxics/$toxicName" -UserAgent 'sop-lab11'
 }
 $body = @{name='review';listen=$proxy.listen;upstream=$proxy.upstream;enabled=($Mode -ne 'DISCONNECT')} | ConvertTo-Json
-$null = Invoke-RestMethod -Method Post -Uri $uri -ContentType 'application/json' -Body $body -UserAgent 'sop-lab10'
+$null = Invoke-RestMethod -Method Post -Uri $uri -ContentType 'application/json' -Body $body -UserAgent 'sop-lab11'
 if ($Mode -eq 'LATENCY') {
     $body = @{name=$toxicName;type='latency';stream='downstream';toxicity=1.0;
         attributes=@{latency=$LatencyMs;jitter=$JitterMs}} | ConvertTo-Json -Depth 4
-    $null = Invoke-RestMethod -Method Post -Uri "$uri/toxics" -ContentType 'application/json' -Body $body -UserAgent 'sop-lab10'
+    $null = Invoke-RestMethod -Method Post -Uri "$uri/toxics" -ContentType 'application/json' -Body $body -UserAgent 'sop-lab11'
 }
-Invoke-RestMethod $uri -UserAgent 'sop-lab10' | Select-Object name,enabled,toxics
+Invoke-RestMethod $uri -UserAgent 'sop-lab11' | Select-Object name,enabled,toxics

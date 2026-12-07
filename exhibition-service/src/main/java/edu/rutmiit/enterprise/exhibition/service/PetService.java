@@ -21,10 +21,12 @@ import edu.rutmiit.enterprise.exhibition.repository.PetRepository;
 public class PetService {
     private final PetRepository petRepository;
     private final OwnerRepository ownerRepository;
+    private final PetCreatedEvents events;
 
-    public PetService(PetRepository petRepository, OwnerRepository ownerRepository) {
+    public PetService(PetRepository petRepository, OwnerRepository ownerRepository, PetCreatedEvents events) {
         this.petRepository = petRepository;
         this.ownerRepository = ownerRepository;
+        this.events = events;
     }
 
     @Transactional
@@ -58,6 +60,7 @@ public class PetService {
                 request.breed(),
                 owner
         ));
+        events.append(pet);
         return toResponse(pet);
     }
 
